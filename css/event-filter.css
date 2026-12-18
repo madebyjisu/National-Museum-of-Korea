@@ -1,0 +1,441 @@
+
+/* ========================================
+   행사 · 공연 필터 스타일 통일
+======================================== */
+
+
+/* 검색창 */
+
+.filter .filter-header {
+    width: 100%;
+    height: 47px;
+    margin-bottom: 7px;
+    background-color: transparent;
+}
+
+.filter-header .search-box {
+    position: static;
+    transform: none;
+
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.filter-header .search-box > input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+
+    padding: 0 8px;
+
+    background-color: #fff;
+    border: 1px solid #222;
+    border-radius: 0;
+
+    color: #222;
+    font-size: 16px;
+}
+
+.filter-header .search-box > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 47px;
+    width: 47px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+
+    background-color: var(--color-pri);
+    border-radius: 0;
+}
+
+.filter-header .search-box > button img {
+    width: 18px;
+}
+
+
+/* 상위 필터 카테고리 */
+
+.filter .filter-category:not(.list-category-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    height: auto;
+    min-height: 47px;
+    padding: 0.9em 0.938em;
+
+     background-color: var(--color-pri);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.filter .filter-category:not(.list-category-btn) img {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+
+    filter: brightness(0) invert(1);
+}
+
+.filter .filter-category[aria-expanded="true"] + .filter-list {
+    margin-bottom: 0;
+}
+
+
+/* 필터 옵션 목록 */
+
+.filter .filter-list {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    background-color: #fff;
+
+    border-left: 1px solid #c2c0c0;
+    border-right: 1px solid #c2c0c0;
+    border-bottom: 1px solid #c2c0c0;
+}
+
+
+/* 필터 옵션 */
+
+.filter .filter-list li:has(> input[type="checkbox"]) {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    width: 100%;
+    height: auto;
+    padding: 0.8em 0.5em;
+
+    font-size: 15px;
+    font-weight: 300;
+
+    border: 0;
+    cursor: pointer;
+}
+
+
+/* 옵션 구분선 */
+
+.filter .filter-list li:has(> input[type="checkbox"]):not(:last-child)::after {
+    content: '';
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 95%;
+    border-bottom: 1px solid #dfdfdf;
+
+    pointer-events: none;
+}
+
+
+/* 필터 옵션 라벨 */
+
+.filter .filter-list li > label {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+
+    font-size: 15px;
+    font-weight: 300;
+    word-break: keep-all;
+
+    cursor: pointer;
+}
+
+
+/* 체크박스 */
+
+.filter .filter-list li > input[type="checkbox"] {
+    position: relative;
+    order: 2;
+
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin: 0;
+
+    appearance: none;
+
+    background-color: #fff;
+    border: 1px solid #8a8989;
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+
+/* 체크박스 선택 상태 */
+
+.filter .filter-list li > input[type="checkbox"]:checked {
+    background-color: var(--color-pri);
+    border-color: var(--color-pri);
+}
+
+.filter .filter-list li > input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: url(../images/icon/check.svg)
+        no-repeat center / contain;
+
+    border: 0;
+    transform: none;
+}
+
+
+/* 지역국립박물관 하위 필터 */
+
+.filter .filter-list > li:has(> .filter-category) {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: 0;
+}
+
+.filter .list-category-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    height: auto;
+    padding: 0.8em 0.5em;
+
+    background-color: #fff;
+    color: #222;
+    border: 0;
+
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.filter .list-category-btn .list-category {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.filter .list-category-btn img {
+    width: 13px;
+    height: 13px;
+
+    filter: brightness(0);
+}
+
+.filter .list-category-btn[aria-expanded="true"] {
+    color: #222;
+    background-color: #fff;
+    border: 0;
+}
+
+
+/* 하위 필터 목록 */
+
+.filter .filter-list > li > ul {
+    background-color: #fff;
+    border-bottom: 1px solid #dfdfdf;
+}
+
+.filter .filter-list > li > ul::-webkit-scrollbar {
+    width: 3px;
+}
+
+.filter .filter-list > li > ul::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+}
+
+.filter .filter-list > li > ul::-webkit-scrollbar-thumb {
+    background-color: #222;
+    border-radius: 0;
+}
+
+
+/* 선택된 필터 영역 */
+
+.result .selected-filter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 65px;
+    max-height: none;
+    height: auto;
+
+    padding: 10px 1.2em;
+
+    background-color: #eee;
+    border-radius: 40px;
+}
+
+
+/* 초기화 버튼 */
+
+.selected-filter .reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: auto;
+    height: auto;
+    flex-shrink: 0;
+
+    padding: 0.5em 0.94em;
+
+    background-color: var(--color-pri);
+    color: #fff;
+
+    border: 0;
+    border-radius: 1.25em;
+    font-size: 14px;
+}
+
+.selected-filter .reset-btn img {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* 선택된 필터 태그 */
+
+.selected-filter .filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1;
+    min-width: 0;
+    max-height: none;
+
+    padding: 0;
+    overflow: visible;
+}
+
+.selected-filter .filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    height: auto;
+    padding: 0;
+
+    color: #222;
+    font-size: 15px;
+}
+
+
+/* ========================================
+   반응형
+======================================== */
+
+
+/* 기존 행사·공연 모바일 필터 분기점 */
+
+@media screen and (max-width: 900px) {
+
+    .filter {
+        background-color: #fff;
+    }
+
+    .filter .filter-header {
+        height: 56px;
+        padding: 10px 12px;
+        margin-bottom: 0;
+
+        background-color: #243B66;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .filter-header .search-box {
+        gap: 8px;
+    }
+
+    .filter-header .search-box > input {
+        border: 0;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .filter-header .search-box > button {
+        width: 36px;
+        flex-basis: 36px;
+        border-radius: 5px;
+    }
+
+    .filter .filter-category:not(.list-category-btn) {
+        font-size: 15px;
+        padding: 14px 15px;
+    }
+
+    .filter .filter-list li:has(> input[type="checkbox"]) {
+        padding: 12px 15px;
+    }
+
+    .filter .list-category-btn {
+        padding: 12px 15px;
+    }
+
+    .result .selected-filter {
+        min-height: 60px;
+        padding: 10px;
+        gap: 10px;
+        border-radius: 30px;
+    }
+
+    .selected-filter .filter-tag {
+        font-size: 14px;
+    }
+}
+
+
+/* Mobile : 767px 이하 */
+
+@media screen and (max-width: 767px) {
+
+    .result .selected-filter {
+        min-height: 52px;
+    }
+
+    .selected-filter .reset-btn {
+        font-size: 13px;
+    }
+
+    .selected-filter .filter-tags {
+        gap: 8px;
+    }
+
+    .selected-filter .filter-tag {
+        font-size: 13px;
+        gap: 4px;
+    }
+}

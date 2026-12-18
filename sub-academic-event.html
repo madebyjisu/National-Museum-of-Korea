@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>학술행사 | 국립중앙박물관</title>
+
+    <link rel="icon" href="./images/favicon.png">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./font/font.css">
+    <link rel="stylesheet" href="./css/header-footer-common.css">
+    <link rel="stylesheet" href="./css/sub-academic-event.css">
+
+    <script defer src="./js/header-footer-fetch.js"></script>
+    <script defer src="./js/header-footer-common.js"></script>
+    <script defer src="./js/sub-academic-event.js"></script>
+</head>
+
+<body class="academic-event-body">
+
+    <header id="header" class="header"></header>
+
+    <main class="academic-event-main">
+
+        <!-- 상단 배너 -->
+        <section class="academic-hero">
+
+            <nav class="breadcrumb inner" aria-label="현재 위치">
+                <ol>
+                    <li>
+                        <a href="./index.html" aria-label="홈">
+                            <img src="./images/event-performance/icon/page-home.svg" alt="">
+                        </a>
+                    </li>
+                    <li>학술</li>
+                    <li aria-current="page">학술행사</li>
+                </ol>
+            </nav>
+
+            <div class="academic-hero-text">
+                <h1>학술행사</h1>
+                <p>국립중앙박물관의 연구 활동과 학술행사 소식을 확인하세요.</p>
+            </div>
+
+        </section>
+
+        <!-- 본문 영역 -->
+        <div class="academic-event-inner">
+
+            <!-- 행사 상태 필터 -->
+            <div class="academic-status-filter">
+
+                <button type="button" class="active" data-status="all" aria-pressed="true">
+                    전체
+                </button>
+
+                <button type="button" data-status="upcoming" aria-pressed="false">
+                    예정
+                </button>
+
+                <button type="button" data-status="ongoing" aria-pressed="false">
+                    진행 중
+                </button>
+
+                <button type="button" data-status="ended" aria-pressed="false">
+                    종료
+                </button>
+
+            </div>
+
+            <!-- 검색창 -->
+            <form class="academic-search-form">
+
+                <select name="searchType" aria-label="검색 조건">
+                    <option value="all">전체</option>
+                    <option value="title">행사명</option>
+                    <option value="content">내용</option>
+                </select>
+
+                <div class="academic-search-input">
+                    <img src="./images/icon/search_bk.svg" alt="">
+
+                    <input type="search"
+                        name="keyword"
+                        aria-label="검색어"
+                        placeholder="행사명을 입력해 주세요.">
+                </div>
+
+                <button type="submit" class="academic-search-btn">
+                    검색
+                </button>
+
+            </form>
+
+            <!-- 검색 결과 개수 및 정렬 -->
+            <div class="academic-result-header">
+
+                <p>총 <strong>5</strong>건이 검색되었습니다.</p>
+
+                <select name="sort" aria-label="검색 결과 정렬">
+                    <option value="latest">최신순</option>
+                    <option value="oldest">오래된순</option>
+                </select>
+
+            </div>
+
+            <!-- 학술행사 목록 -->
+            <ul class="academic-list">
+
+                <!-- 01 -->
+                <li class="academic-item"
+                    data-status="upcoming"
+                    data-date="2026-12-18">
+
+                    <time class="academic-date" datetime="2026-12-18">
+                        2026.12.18
+                    </time>
+
+                    <div class="academic-info">
+
+                        <span class="academic-status upcoming">예정</span>
+
+                        <h2>박물관 소장품 연구 학술대회</h2>
+
+                        <p>한국 문화유산의 연구와 기록 | 장소: 대강당</p>
+
+                    </div>
+
+                    <button type="button" class="academic-detail-btn">
+                        자세히 보기
+                    </button>
+
+                </li>
+
+                <!-- 02 -->
+                <li class="academic-item"
+                    data-status="ended"
+                    data-date="2026-12-11">
+
+                    <time class="academic-date" datetime="2026-12-11">
+                        2026.12.11
+                    </time>
+
+                    <div class="academic-info">
+
+                        <span class="academic-status ended">종료</span>
+
+                        <h2>박물관 전시와 연구의 새로운 방향</h2>
+
+                        <p>전시 기획 및 연구 사례 발표 | 장소: 교육관</p>
+
+                    </div>
+
+                    <button type="button" class="academic-detail-btn">
+                        자세히 보기
+                    </button>
+
+                </li>
+
+                <!-- 03 -->
+                <li class="academic-item"
+                    data-status="ended"
+                    data-date="2026-11-27">
+
+                    <time class="academic-date" datetime="2026-11-27">
+                        2026.11.27
+                    </time>
+
+                    <div class="academic-info">
+
+                        <span class="academic-status ended">종료</span>
+
+                        <h2>한국 고고학 연구 성과 발표회</h2>
+
+                        <p>소장품 조사 및 연구 결과 공유 | 장소: 대강당</p>
+
+                    </div>
+
+                    <button type="button" class="academic-detail-btn">
+                        자세히 보기
+                    </button>
+
+                </li>
+
+                <!-- 04 -->
+                <li class="academic-item"
+                    data-status="ended"
+                    data-date="2026-11-13">
+
+                    <time class="academic-date" datetime="2026-11-13">
+                        2026.11.13
+                    </time>
+
+                    <div class="academic-info">
+
+                        <span class="academic-status ended">종료</span>
+
+                        <h2>문화유산 보존과 과학적 조사</h2>
+
+                        <p>보존 과학 및 조사 연구 | 장소: 교육관</p>
+
+                    </div>
+
+                    <button type="button" class="academic-detail-btn">
+                        자세히 보기
+                    </button>
+
+                </li>
+
+                <!-- 05 -->
+                <li class="academic-item"
+                    data-status="ended"
+                    data-date="2026-10-23">
+
+                    <time class="academic-date" datetime="2026-10-23">
+                        2026.10.23
+                    </time>
+
+                    <div class="academic-info">
+
+                        <span class="academic-status ended">종료</span>
+
+                        <h2>동아시아 문화 교류 학술 세미나</h2>
+
+                        <p>시대별 문화 교류와 유물 연구 | 장소: 대강당</p>
+
+                    </div>
+
+                    <button type="button" class="academic-detail-btn">
+                        자세히 보기
+                    </button>
+
+                </li>
+
+            </ul>
+
+            <!-- 페이지네이션 -->
+            <nav class="academic-pagination" aria-label="페이지 이동">
+
+                <button type="button" aria-label="첫 페이지" disabled>
+                    <img src="./images/icon/left-d-arrow.svg" alt="">
+                </button>
+
+                <button type="button" aria-label="이전 페이지" disabled>
+                    <img src="./images/icon/Arrow-L-bk.svg" alt="">
+                </button>
+
+                <button type="button" class="active" aria-current="page">
+                    1
+                </button>
+
+                <button type="button" aria-label="다음 페이지" disabled>
+                    <img src="./images/icon/Arrow-R-bk.svg" alt="">
+                </button>
+
+                <button type="button" aria-label="마지막 페이지" disabled>
+                    <img src="./images/icon/right-d-arrow.svg" alt="">
+                </button>
+
+            </nav>
+
+        </div>
+
+    </main>
+
+    <footer id="footer" class="footer"></footer>
+
+</body>
+
+</html>

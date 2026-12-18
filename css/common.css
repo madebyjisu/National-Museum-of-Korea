@@ -101,10 +101,15 @@ body::-webkit-scrollbar {
   display: none;            /* Chrome, Safari, Opera */
 }
 
-.header .gnb-sub a[href="#"] {
-  pointer-events: none; /* 클릭 이벤트 차단 */
-  cursor: default;       /* 포인터 커서 원복 */
-  opacity: 0.5;          /* 흐리게 표시 (선택 사항) */
+.header .gnb-sub a[href="#"],
+.header .gnb-sub a[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 1;
+}
+
+.header .gnb-sub-list:has(> a[href="#"]),
+.header .gnb-sub-list:has(> a[aria-disabled="true"]) {
+    cursor: not-allowed;
 }
 
 .blind {

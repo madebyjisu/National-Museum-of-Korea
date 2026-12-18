@@ -3,7 +3,7 @@
 /* 변수 선언 */
 :root {
     /* color */
-    --primary-color: #233A6C;
+    --primary-color: var(--color-pri);
     --secondary-color: #3F0B9F;
     --typo-color: #666;
 

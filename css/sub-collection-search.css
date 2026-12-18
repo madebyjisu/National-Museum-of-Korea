@@ -1,0 +1,795 @@
+/* ========================================
+   소장품 검색
+======================================== */
+
+/* 전체 레이아웃 */
+
+.collection-search-main {
+    width: 100%;
+}
+
+.collection-search-inner {
+    width: calc(100% - 48px);
+    max-width: var(--inner-width);
+    margin: 0 auto;
+    padding: 80px 0 100px;
+}
+
+/* 상단 배너 */
+
+.collection-hero {
+    position: relative;
+
+    width: 100%;
+    height: 720px;
+    max-height: 70vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: url(../images/collection-search/collection-search-banner.jpg)
+        no-repeat center / cover;
+
+    color: #fff;
+    text-align: center;
+}
+
+/* 공통 브레드크럼 */
+
+.collection-hero .breadcrumb {
+    width: calc(100% - 48px);
+}
+
+.collection-hero .breadcrumb a img {
+    display: block;
+    width: clamp(20px, 1.71vw, 24px);
+    height: auto;
+}
+
+/* 배너 오버레이 */
+
+.collection-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* 배너 텍스트 */
+
+.collection-hero-text {
+    position: relative;
+    z-index: 1;
+
+    width: min(990px, 90%);
+    margin: 0 auto;
+}
+
+.collection-hero-text h1 {
+    margin-bottom: 24px;
+
+    font-size: clamp(1.875rem, 3.71vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    word-break: keep-all;
+}
+
+.collection-hero-text p {
+    font-size: clamp(1rem, 1.28vw, 1.125rem);
+    font-weight: 300;
+    line-height: 1.7;
+
+    color: #fff;
+    word-break: keep-all;
+}
+
+/* 검색 영역 */
+
+.collection-search-form {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 144px;
+    gap: 16px;
+
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+
+/* 검색 조건 선택 */
+
+.collection-search-form select {
+    width: 100%;
+    height: 48px;
+    padding: 0 13px;
+
+    background-color: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 3px;
+
+    font-size: 16px;
+    color: var(--color-typo-pri);
+}
+
+
+/* 검색어 입력 */
+
+.collection-search-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    height: 48px;
+    padding: 0 15px;
+
+    background-color: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 3px;
+}
+
+.collection-search-input img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.collection-search-input input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    font-size: 16px;
+    color: var(--color-typo-pri);
+}
+
+.collection-search-input input::placeholder {
+    color: var(--color-typo-sec);
+}
+
+
+/* 검색 버튼 */
+
+.collection-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 48px;
+
+    background-color: var(--color-pri);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+
+    border-radius: 3px;
+}
+
+
+/* 선택된 검색 조건 */
+
+.collection-selected-filter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 65px;
+    padding: 10px 20px;
+    margin-top: 0px;
+    margin-bottom: 24px;
+
+    background-color: #eee;
+    border-radius: 40px;
+}
+
+.collection-reset-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+    flex-shrink: 0;
+
+    background-color: var(--color-pri);
+    color: #fff;
+    font-size: 14px;
+
+    border-radius: 20px;
+}
+
+.collection-reset-btn img {
+    width: 13px;
+    height: 13px;
+}
+
+.collection-filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 15px;
+    color: var(--color-typo-sec);
+}
+
+
+/* 필터 및 결과 영역 */
+
+.collection-content {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 50px;
+    align-items: start;
+    margin-top: 30px;
+}
+
+
+/* 상세 필터 */
+
+.collection-filter {
+    position: sticky;
+    top: 100px;
+}
+
+.collection-filter summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 52px;
+    padding: 0 15px;
+
+    background-color: var(--color-pri);
+    color: #fff;
+    font-size: 16px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.collection-filter summary::-webkit-details-marker {
+    display: none;
+}
+
+.collection-filter summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.collection-filter details[open]>summary::after {
+    content: '−';
+}
+
+
+/* 필터 옵션 목록 */
+
+.collection-filter-options {
+    max-height: 228px;
+    overflow-y: auto;
+
+    border: 1px solid #c2c0c0;
+    border-top: 0;
+}
+
+.collection-filter-options label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 13px 10px;
+
+    font-size: 15px;
+    font-weight: 300;
+
+    cursor: pointer;
+}
+
+.collection-filter-options label:not(:last-child) {
+    border-bottom: 1px solid #dfdfdf;
+}
+
+
+/* 체크박스 */
+
+.collection-filter-options input[type="checkbox"] {
+    appearance: none;
+
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+
+    border: 1px solid #8a8989;
+    border-radius: 3px;
+    background-color: #fff;
+
+    cursor: pointer;
+}
+
+.collection-filter-options input[type="checkbox"]:checked {
+    border-color: var(--color-pri);
+    background: var(--color-pri) url(../images/icon/check.svg) no-repeat center / contain;
+}
+
+.collection-filter-options::-webkit-scrollbar {
+    width: 3px;
+}
+
+.collection-filter-options::-webkit-scrollbar-thumb {
+    background-color: var(--color-pri);
+}
+
+
+/* 검색 결과 상단 */
+
+.collection-result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid #d6d6d6;
+}
+
+.collection-result-header p {
+    font-size: 18px;
+}
+
+.collection-result-header select {
+    width: 234px;
+    height: 44px;
+    padding: 0 13px;
+
+    background-color: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 3px;
+
+    font-size: 16px;
+}
+
+
+/* 소장품 카드 목록 */
+
+.collection-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    column-gap: 40px;
+    row-gap: 36px;
+}
+
+.collection-card {
+    min-width: 0;
+}
+
+
+/* 소장품 이미지 */
+
+.collection-img-box {
+    width: 100%;
+    aspect-ratio: 335 / 389;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.collection-img-box img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.collection-card:hover .collection-img-box img {
+    transform: scale(1.05);
+}
+
+
+/* 소장품 정보 */
+
+.collection-card h2 {
+    margin-top: 12px;
+
+    font-size: 24px;
+    font-weight: 500;
+    word-break: keep-all;
+}
+
+.collection-card p {
+    margin-top: 8px;
+
+    font-size: 16px;
+    color: var(--color-typo-sec);
+}
+
+
+/* 페이지네이션 */
+
+.collection-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 100px;
+}
+
+.collection-pagination button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    font-size: 18px;
+    border-radius: 3px;
+}
+
+.collection-pagination button.active {
+    background-color: var(--color-pri);
+    color: #fff;
+}
+
+.collection-pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.collection-pagination button img {
+    width: 15px;
+    height: 15px;
+}
+
+/* 모바일 필터 요소 기본 숨김 */
+
+.collection-mobile-filter-btn,
+.collection-filter-panel-header,
+.collection-filter-overlay {
+    display: none;
+}
+
+
+/* 검색 조건 태그 및 빈 결과 상태 */
+
+.collection-filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 15px;
+    color: var(--color-typo-pri);
+}
+
+.collection-filter-tag .tag-delete-icon {
+    font-size: 18px;
+    color: var(--color-typo-sec);
+    line-height: 1;
+}
+
+.collection-filter-tag:hover .tag-delete-icon {
+    color: var(--color-pri);
+}
+
+.collection-card[hidden] {
+    display: none;
+}
+
+.collection-empty {
+    padding: 100px 0;
+    text-align: center;
+    font-size: 18px;
+    color: var(--color-typo-sec);
+}
+
+.collection-empty[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   반응형
+======================================== */
+
+
+/* Tablet */
+
+@media screen and (min-width: 768px) and (max-width: 1279px) {
+
+    .collection-search-inner {
+        width: calc(100% - 80px);
+        padding: 40px 0 80px;
+    }
+
+    .collection-hero .breadcrumb {
+        width: calc(100% - 80px);
+    }
+
+    .collection-hero-text {
+        width: calc(100% - 80px);
+    }
+
+    .collection-hero-text h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .collection-hero-text p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .collection-search-form {
+        grid-template-columns: 130px minmax(0, 1fr) 100px;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .collection-search-form select,
+    .collection-search-input,
+    .collection-search-btn {
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .collection-search-input input {
+        font-size: 16px;
+    }
+
+    .collection-content {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .collection-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .collection-card h2 {
+        font-size: 20px;
+    }
+
+    .collection-result-header select {
+        width: 140px;
+    }
+
+    .collection-result-header p {
+        font-size: 15px;
+    }
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 767px) {
+
+    .collection-search-inner {
+        width: calc(100% - 40px);
+        padding: 30px 0 60px;
+    }
+
+    .collection-hero {
+        min-height: 360px;
+    }
+
+    .collection-hero .breadcrumb {
+        width: calc(100% - 40px);
+    }
+
+    .collection-hero-text {
+        width: calc(100% - 40px);
+        margin-top: 48px;
+    }
+
+    .collection-hero-text h1 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .collection-hero-text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .collection-search-form {
+        grid-template-columns: minmax(0, 1fr) 70px;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .collection-search-form select {
+        grid-column: 1 / -1;
+    }
+
+    .collection-search-form select,
+    .collection-search-input,
+    .collection-search-btn {
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .collection-search-input input {
+        font-size: 14px;
+    }
+
+    .collection-search-input img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .collection-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .collection-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+    }
+
+    .collection-card h2 {
+        font-size: 16px;
+    }
+
+    .collection-card p {
+        font-size: 13px;
+    }
+
+    .collection-img-box {
+        border-radius: 8px;
+    }
+
+    .collection-result-header p {
+        font-size: 13px;
+    }
+
+    .collection-result-header select {
+        width: 110px;
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .collection-pagination {
+        margin-top: 48px;
+    }
+
+    /* 모바일 상세 필터 */
+
+    .collection-filter {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 10px;
+        right: 10px;
+
+        max-height: 80vh;
+        max-height: 80dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        background: #fff;
+        border-radius: 20px 20px 0 0;
+
+        transform: translateY(100%);
+        visibility: hidden;
+
+        transition: transform 0.3s ease,
+            visibility 0s linear 0.3s;
+
+        z-index: 1002;
+    }
+
+    .collection-filter.is-open {
+        transform: translateY(0);
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    /* 모바일 필터 상단 */
+
+    .collection-filter-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        position: sticky;
+        top: 0;
+
+        padding: 18px 20px;
+        background-color: var(--color-pri);
+        color: #fff;
+
+        z-index: 1;
+    }
+
+    .collection-filter-panel-header strong {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .collection-filter-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 32px;
+        height: 32px;
+
+        font-size: 28px;
+        font-weight: 400;
+        color: #fff;
+    }
+
+    /* 플로팅 필터 버튼 */
+
+    .collection-mobile-filter-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 80px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 54px;
+        height: 54px;
+
+        background-color: var(--color-pri);
+        border-radius: 50%;
+
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+        z-index: 1000;
+    }
+
+    .collection-mobile-filter-btn img {
+        display: block;
+        width: 24px;
+        height: 24px;
+        filter: brightness(0) invert(1);
+    }
+
+    /* 필터 배경 오버레이 */
+
+    .collection-filter-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.5);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition: opacity 0.3s ease,
+            visibility 0s linear 0.3s;
+
+        z-index: 1001;
+    }
+
+    .collection-filter-overlay.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+    }
+
+    /* 필터가 열렸을 때 배경 스크롤 방지 */
+
+    body.collection-filter-open {
+        overflow: hidden;
+    }
+}

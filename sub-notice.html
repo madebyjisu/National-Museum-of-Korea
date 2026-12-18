@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>공지사항 | 국립중앙박물관</title>
+
+    <link rel="icon" href="./images/favicon.png">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./font/font.css">
+    <link rel="stylesheet" href="./css/header-footer-common.css">
+    <link rel="stylesheet" href="./css/sub-notice.css">
+
+    <script defer src="./js/header-footer-fetch.js"></script>
+    <script defer src="./js/header-footer-common.js"></script>
+    <script defer src="./js/sub-notice.js"></script>
+</head>
+
+<body class="notice-board-body">
+
+    <header id="header" class="header"></header>
+
+    <main class="notice-board-main">
+
+        <!-- 상단 배너 -->
+        <section class="notice-hero">
+
+            <nav class="breadcrumb inner" aria-label="현재 위치">
+                <ol>
+                    <li>
+                        <a href="./index.html" aria-label="홈">
+                            <img src="./images/event-performance/icon/page-home.svg" alt="">
+                        </a>
+                    </li>
+                    <li>소식</li>
+                    <li aria-current="page">공지사항</li>
+                </ol>
+            </nav>
+
+            <div class="notice-hero-text">
+                <h1>공지사항</h1>
+                <p>박물관 이용에 필요한 안내와 새로운 소식을 확인하세요.</p>
+            </div>
+
+        </section>
+
+        <!-- 본문 영역 -->
+        <div class="notice-board-inner">
+
+            <!-- 검색창 -->
+            <form class="notice-board-search-form">
+
+                <select name="searchType" aria-label="검색 조건">
+                    <option value="all">전체</option>
+                    <option value="title">제목</option>
+                    <option value="date">등록일</option>
+                </select>
+
+                <div class="notice-board-search-input">
+
+                    <img src="./images/icon/search_bk.svg" alt="">
+
+                    <input type="search"
+                        name="keyword"
+                        aria-label="공지사항 검색어"
+                        placeholder="검색어를 입력해 주세요.">
+
+                </div>
+
+                <button type="submit" class="notice-board-search-btn">
+                    검색
+                </button>
+
+            </form>
+
+            <!-- 검색 결과 개수 및 표시 개수 -->
+            <div class="notice-board-result-header">
+
+                <p>총 <strong>10</strong>건이 검색되었습니다.</p>
+
+                <select name="pageSize" aria-label="게시물 표시 개수">
+                    <option value="5">5개씩 보기</option>
+                    <option value="10" selected>10개씩 보기</option>
+                    <option value="20">20개씩 보기</option>
+                </select>
+
+            </div>
+
+            <!-- 공지사항 목록 -->
+            <div class="notice-board-table-wrap">
+
+                <table class="notice-board-table">
+
+                    <caption class="blind">공지사항 목록</caption>
+
+                    <colgroup>
+                        <col class="notice-col-number">
+                        <col class="notice-col-title">
+                        <col class="notice-col-date">
+                        <col class="notice-col-views">
+                    </colgroup>
+
+                    <!-- 표 제목 -->
+                    <thead>
+                        <tr>
+                            <th scope="col">번호</th>
+                            <th scope="col">제목</th>
+                            <th scope="col">등록일</th>
+                            <th scope="col">조회수</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- 중요 공지 01 -->
+                        <tr class="notice-board-item notice-pinned">
+
+                            <td>
+                                <span class="notice-badge">공지</span>
+                            </td>
+
+                            <td class="notice-item-title">
+                                국립중앙박물관 관람 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-12-15">2026.12.15</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 중요 공지 02 -->
+                        <tr class="notice-board-item notice-pinned">
+
+                            <td>
+                                <span class="notice-badge">공지</span>
+                            </td>
+
+                            <td class="notice-item-title">
+                                전시실 관람 동선 변경 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-12-10">2026.12.10</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 08 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">8</td>
+
+                            <td class="notice-item-title">
+                                박물관 교육 프로그램 신청 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-12-08">2026.12.08</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 07 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">7</td>
+
+                            <td class="notice-item-title">
+                                문화행사 참여 방법 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-12-05">2026.12.05</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 06 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">6</td>
+
+                            <td class="notice-item-title">
+                                박물관 휴관 및 운영 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-12-03">2026.12.03</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 05 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">5</td>
+
+                            <td class="notice-item-title">
+                                온라인 전시관 이용 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-11-27">2026.11.27</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 04 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">4</td>
+
+                            <td class="notice-item-title">
+                                소장품 검색 서비스 이용 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-11-24">2026.11.24</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 03 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">3</td>
+
+                            <td class="notice-item-title">
+                                전시 해설 프로그램 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-11-20">2026.11.20</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 02 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">2</td>
+
+                            <td class="notice-item-title">
+                                박물관 편의시설 이용 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-11-17">2026.11.17</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 일반 공지 01 -->
+                        <tr class="notice-board-item">
+
+                            <td class="notice-item-number">1</td>
+
+                            <td class="notice-item-title">
+                                박물관 홈페이지 이용 안내
+                            </td>
+
+                            <td class="notice-item-date">
+                                <time datetime="2026-11-12">2026.11.12</time>
+                            </td>
+
+                            <td class="notice-item-views">-</td>
+
+                        </tr>
+
+                        <!-- 검색 결과가 없을 때 -->
+                        <tr class="notice-board-empty" hidden>
+
+                            <td colspan="4">
+                                검색 결과가 없습니다.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- 페이지네이션 -->
+            <nav class="notice-board-pagination" aria-label="페이지 이동">
+
+                <button type="button" class="first-btn" aria-label="첫 페이지" disabled>
+                    <img src="./images/icon/left-d-arrow.svg" alt="">
+                </button>
+
+                <button type="button" class="prev-btn" aria-label="이전 페이지" disabled>
+                    <img src="./images/icon/Arrow-L-bk.svg" alt="">
+                </button>
+
+                <div class="notice-page-numbers">
+
+                    <button type="button" class="active" aria-current="page">
+                        1
+                    </button>
+
+                </div>
+
+                <button type="button" class="next-btn" aria-label="다음 페이지" disabled>
+                    <img src="./images/icon/Arrow-R-bk.svg" alt="">
+                </button>
+
+                <button type="button" class="last-btn" aria-label="마지막 페이지" disabled>
+                    <img src="./images/icon/right-d-arrow.svg" alt="">
+                </button>
+
+            </nav>
+
+        </div>
+
+    </main>
+
+    <footer id="footer" class="footer"></footer>
+
+</body>
+
+</html>

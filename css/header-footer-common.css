@@ -220,8 +220,24 @@
   opacity: 0;
 }
 
-.header-gnb .gnb-sub-list>a {
+/* 서브 메뉴: 구현 여부와 관계없이 기본 스타일 통일 */
+.header .header-gnb .gnb-sub-list > a {
+  font-weight: var(--font-w-R);
+  color: inherit;
+  opacity: 1;
   transition: .2s ease-in-out;
+}
+
+/* 미구현 메뉴: 클릭 차단, 부모 요소에서는 호버 가능 */
+.header .header-gnb .gnb-sub-list > a[href="#"],
+.header .header-gnb .gnb-sub-list > a[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 1;
+}
+
+.header .header-gnb .gnb-sub-list:has(> a[href="#"]),
+.header .header-gnb .gnb-sub-list:has(> a[aria-disabled="true"]) {
+  cursor: default;
 }
 
 .header-right {
@@ -289,9 +305,12 @@
     opacity: 1;
   }
 
-  .header-gnb .gnb-sub-list>a:hover {
-    color: var(--color-sec);
+  /* 링크의 클릭 가능 여부와 무관하게 호버 효과 적용 */
+  .header .header-gnb .gnb-sub-list:hover > a,
+  .header .header-gnb .gnb-sub-list > a:focus-visible {
+    color: var(--color-typo-pri);
     font-weight: var(--font-w-SB);
+    opacity: 1;
   }
 
   /* header.is_scroll */
@@ -882,9 +901,9 @@
     overflow: hidden;
   }
 
-  .header-gnb .gnb-sub-list>a {
+  .header .header-gnb .gnb-sub-list > a {
     padding-inline: 3em;
-    font-weight: var(--font-w-SB);
+    font-weight: var(--font-w-R);
     line-height: 2.5;
     transition: none;
   }

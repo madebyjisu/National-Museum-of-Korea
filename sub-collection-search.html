@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>소장품 검색 | 국립중앙박물관</title>
+
+    <link rel="icon" href="./images/favicon.png">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./font/font.css">
+    <link rel="stylesheet" href="./css/header-footer-common.css">
+    <link rel="stylesheet" href="./css/sub-collection-search.css">
+
+    <script defer src="./js/header-footer-fetch.js"></script>
+    <script defer src="./js/header-footer-common.js"></script>
+    <script defer src="./js/sub-collection-search.js"></script>
+</head>
+
+<body class="collection-search-body">
+
+    <header id="header" class="header"></header>
+
+    <main class="collection-search-main">
+
+        <!-- 상단 배너 -->
+        <section class="collection-hero">
+
+            <nav class="breadcrumb inner" aria-label="현재 위치">
+                <ol>
+                    <li>
+                        <a href="./index.html" aria-label="홈">
+                            <img src="./images/event-performance/icon/page-home.svg" alt="">
+                        </a>
+                    </li>
+                    <li>소장품</li>
+                    <li aria-current="page">소장품 검색</li>
+                </ol>
+            </nav>
+
+            <div class="collection-hero-text">
+                <h1>소장품 검색</h1>
+                <p>국립중앙박물관의 다양한 소장품을 검색하고 살펴보세요.</p>
+            </div>
+
+        </section>
+
+        <!-- 본문 영역 -->
+        <div class="collection-search-inner">
+
+            <!-- 검색창 -->
+            <form class="collection-search-form">
+
+                <select name="searchType" aria-label="검색 조건">
+                    <option value="all">전체</option>
+                    <option value="name">소장품명</option>
+                    <option value="period">시대</option>
+                    <option value="material">재질</option>
+                </select>
+
+                <div class="collection-search-input">
+                    <img src="./images/icon/search_bk.svg" alt="">
+
+                    <input type="search" name="keyword" aria-label="소장품 검색어" placeholder="소장품명, 시대, 재질 등으로 검색해 보세요.">
+                </div>
+
+                <button type="submit" class="collection-search-btn">
+                    검색
+                </button>
+
+            </form>
+
+            <!-- 상세 필터 및 검색 결과 -->
+            <div class="collection-content">
+
+                <!-- 상세 필터 -->
+                <aside class="collection-filter" id="collection-filter-panel">
+
+                    <!-- 모바일 필터 상단 -->
+                    <div class="collection-filter-panel-header">
+                        <strong id="collection-filter-title">상세 필터</strong>
+
+                        <button type="button" class="collection-filter-close" aria-label="필터 닫기">
+                            ×
+                        </button>
+                    </div>
+
+                    <!-- 국적 / 시대 -->
+                    <details name="collection-filter">
+                        <summary>국적 / 시대</summary>
+
+                        <div class="collection-filter-options">
+                            <label>
+                                <span>삼국</span>
+                                <input type="checkbox" name="period" value="삼국">
+                            </label>
+
+                            <label>
+                                <span>통일신라</span>
+                                <input type="checkbox" name="period" value="통일신라">
+                            </label>
+
+                            <label>
+                                <span>고려</span>
+                                <input type="checkbox" name="period" value="고려">
+                            </label>
+
+                            <label>
+                                <span>조선</span>
+                                <input type="checkbox" name="period" value="조선">
+                            </label>
+                        </div>
+                    </details>
+
+                    <!-- 재질 -->
+                    <details name="collection-filter">
+                        <summary>재질</summary>
+
+                        <div class="collection-filter-options">
+                            <label>
+                                <span>금속</span>
+                                <input type="checkbox" name="material" value="금속">
+                            </label>
+
+                            <label>
+                                <span>도자기</span>
+                                <input type="checkbox" name="material" value="도자기">
+                            </label>
+
+                            <label>
+                                <span>나무</span>
+                                <input type="checkbox" name="material" value="나무">
+                            </label>
+
+                            <label>
+                                <span>종이</span>
+                                <input type="checkbox" name="material" value="종이">
+                            </label>
+                        </div>
+                    </details>
+
+                    <!-- 용도 -->
+                    <details name="collection-filter">
+                        <summary>용도</summary>
+
+                        <div class="collection-filter-options">
+                            <label>
+                                <span>장신구</span>
+                                <input type="checkbox" name="usage" value="장신구">
+                            </label>
+
+                            <label>
+                                <span>불교</span>
+                                <input type="checkbox" name="usage" value="불교">
+                            </label>
+
+                            <label>
+                                <span>생활</span>
+                                <input type="checkbox" name="usage" value="생활">
+                            </label>
+
+                            <label>
+                                <span>장식</span>
+                                <input type="checkbox" name="usage" value="장식">
+                            </label>
+                        </div>
+                    </details>
+
+                    <!-- 출토지 -->
+                    <details name="collection-filter">
+                        <summary>출토지</summary>
+
+                        <div class="collection-filter-options">
+                            <label>
+                                <span>서울</span>
+                                <input type="checkbox" name="location" value="서울">
+                            </label>
+
+                            <label>
+                                <span>경주</span>
+                                <input type="checkbox" name="location" value="경주">
+                            </label>
+
+                            <label>
+                                <span>부여</span>
+                                <input type="checkbox" name="location" value="부여">
+                            </label>
+
+                            <label>
+                                <span>기타</span>
+                                <input type="checkbox" name="location" value="기타">
+                            </label>
+                        </div>
+                    </details>
+
+                    <!-- 지정구분 -->
+                    <details name="collection-filter">
+                        <summary>지정구분</summary>
+
+                        <div class="collection-filter-options">
+                            <label>
+                                <span>국보</span>
+                                <input type="checkbox" name="designation" value="국보">
+                            </label>
+
+                            <label>
+                                <span>보물</span>
+                                <input type="checkbox" name="designation" value="보물">
+                            </label>
+                        </div>
+                    </details>
+
+                </aside>
+
+                <!-- 검색 결과 -->
+                <section class="collection-result">
+
+                    <!-- 선택된 검색 조건 -->
+                    <div class="collection-selected-filter">
+
+                        <button type="button" class="collection-reset-btn">
+                            초기화
+                            <img src="./images/icon/clear_w.svg" alt="">
+                        </button>
+
+                        <div class="collection-filter-tags">
+                            <p>선택된 검색 조건이 없습니다.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- 검색 결과 개수 및 정렬 -->
+                    <div class="collection-result-header">
+
+                        <p>총 <strong>6</strong>건의 소장품이 검색되었습니다.</p>
+
+                        <select name="sort" aria-label="검색 결과 정렬">
+                            <option value="latest">최근 등록순</option>
+                            <option value="oldest">오래된순</option>
+                            <option value="name">가나다순</option>
+                        </select>
+
+                    </div>
+
+                    <!-- 소장품 카드 목록 -->
+                    <!-- data 속성은 필터 기능 시연용 예시 데이터 -->
+                    <ul class="collection-list">
+
+                        <!-- 01 -->
+                        <li class="collection-card" data-period="삼국|신라" data-material="금속" data-usage="장신구"
+                            data-location="경주" data-designation="국보">
+
+                            <div class="collection-img-box">
+                                <img src="./images/relic/relic_img_01.svg" alt="">
+                            </div>
+
+                            <h2>금제 귀걸이</h2>
+                            <p>금속 · 장신구</p>
+
+                        </li>
+
+                        <!-- 02 -->
+                        <li class="collection-card" data-period="고려" data-material="금속" data-usage="불교"
+                            data-location="기타" data-designation="보물">
+
+                            <div class="collection-img-box">
+                                <img src="./images/relic/relic_img_03.svg" alt="">
+                            </div>
+
+                            <h2>금동 불상</h2>
+                            <p>금속 · 불교</p>
+
+                        </li>
+
+                        <!-- 03 -->
+                        <li class="collection-card" data-period="통일신라" data-material="금속" data-usage="생활"
+                            data-location="경주" data-designation="보물">
+
+                            <div class="collection-img-box">
+                                <img src="./images/relic/relic_img_02.svg" alt="">
+                            </div>
+
+                            <h2>금속제 항아리</h2>
+                            <p>금속 · 생활</p>
+
+                        </li>
+
+                        <!-- 04 -->
+                        <li class="collection-card" data-period="낙랑" data-material="금속" data-usage="장식"
+                            data-location="기타" data-designation="">
+
+                            <div class="collection-img-box">
+                                <img src="./images/relic/relic_img_04.svg" alt="">
+                            </div>
+
+                            <h2>금속 장식품</h2>
+                            <p>금속 · 장식</p>
+
+                        </li>
+
+                        <!-- 05 -->
+                        <li class="collection-card" data-period="고려" data-material="금속" data-usage="생활"
+                            data-location="기타" data-designation="보물">
+
+                            <div class="collection-img-box">
+                                <img src="./images/relic/relic_img_06.svg" alt="">
+                            </div>
+
+                            <h2>청동 병</h2>
+                            <p>금속 · 생활</p>
+
+                        </li>
+
+                        <!-- 06 -->
+                        <li class="collection-card" data-period="고려" data-material="도자기" data-usage="생활"
+                            data-location="기타" data-designation="">
+
+                            <div class="collection-img-box">
+                                <img src="./images/relic/relic_img_05.svg" alt="">
+                            </div>
+
+                            <h2>청자 병</h2>
+                            <p>도자기 · 생활</p>
+
+                        </li>
+
+                    </ul>
+
+                </section>
+
+            </div>
+
+            <!-- 페이지네이션 -->
+            <nav class="collection-pagination" aria-label="페이지 이동">
+
+                <button type="button" aria-label="첫 페이지" disabled>
+                    <img src="./images/icon/left-d-arrow.svg" alt="">
+                </button>
+
+                <button type="button" aria-label="이전 페이지" disabled>
+                    <img src="./images/icon/Arrow-L-bk.svg" alt="">
+                </button>
+
+                <button type="button" class="active" aria-current="page">
+                    1
+                </button>
+
+                <button type="button" aria-label="다음 페이지" disabled>
+                    <img src="./images/icon/Arrow-R-bk.svg" alt="">
+                </button>
+
+                <button type="button" aria-label="마지막 페이지" disabled>
+                    <img src="./images/icon/right-d-arrow.svg" alt="">
+                </button>
+
+            </nav>
+
+        </div>
+
+    </main>
+
+    <!-- 모바일 플로팅 필터 버튼 -->
+    <button type="button" class="collection-mobile-filter-btn" aria-label="필터 열기"
+        aria-controls="collection-filter-panel" aria-expanded="false">
+
+        <img src="./images/icon/filter.svg" alt="">
+
+    </button>
+
+    <!-- 모바일 필터 배경 오버레이 -->
+    <div class="collection-filter-overlay" aria-hidden="true"></div>
+
+    <footer id="footer" class="footer"></footer>
+
+</body>
+
+</html>

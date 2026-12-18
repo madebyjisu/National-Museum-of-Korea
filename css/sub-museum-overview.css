@@ -1,0 +1,417 @@
+/* =========================
+   공통 레이아웃
+========================= */
+
+.museum-overview-body {
+    font-family: var(--font-main);
+    color: var(--color-typo-pri);
+    background-color: #fff;
+}
+
+.museum-overview-main {
+    width: 100%;
+}
+
+.museum-overview-inner {
+    width: calc(100% - 48px);
+    max-width: var(--inner-width);
+    margin: 0 auto;
+    padding: 30px 0 100px;
+}
+
+/* =========================
+   상단 배너
+========================= */
+
+.museum-hero {
+    position: relative;
+
+    width: 100%;
+    height: 720px;
+    max-height: 70vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: url(../images/museum-overview/museum-overview-banner.jpg) no-repeat center / cover;
+
+    color: #fff;
+    text-align: center;
+}
+
+/* 브레드크럼 */
+
+.museum-hero .breadcrumb {
+    width: calc(100% - 48px);
+}
+
+.museum-hero .breadcrumb a img {
+    display: block;
+    width: clamp(20px, 1.71vw, 24px);
+    height: auto;
+}
+
+/* 배너 배경 어둡게 */
+
+.museum-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+/* 배너 텍스트 */
+
+.museum-hero-text {
+    position: relative;
+    z-index: 1;
+
+    width: min(990px, 90%);
+    margin: 0 auto;
+}
+
+.museum-hero-text h1 {
+    margin-bottom: 24px;
+
+    font-size: clamp(1.875rem, 3.71vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+
+    word-break: keep-all;
+}
+
+.museum-hero-text p {
+    font-size: clamp(1rem, 1.28vw, 1.125rem);
+    font-weight: 300;
+    line-height: 1.7;
+
+    color: #fff;
+    word-break: keep-all;
+}
+
+/* =========================
+   박물관 소개
+========================= */
+
+.museum-about {
+    margin-bottom: 72px;
+}
+
+.museum-about-heading {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--color-pri);
+}
+
+.museum-about-heading h2 {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.museum-about-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--color-typo-pri);
+    word-break: keep-all;
+}
+
+/* =========================
+   박물관 주요 역할
+========================= */
+
+.museum-role-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-top: 48px;
+}
+
+.museum-role-card {
+    min-height: 180px;
+    padding: 24px;
+
+    background-color: #f7f7f7;
+    border-radius: 4px;
+}
+
+.museum-role-card h3 {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ddd;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-pri);
+}
+
+.museum-role-card p {
+    margin-top: 16px;
+
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-typo-sec);
+    word-break: keep-all;
+}
+
+/* =========================
+   박물관 관련 메뉴
+========================= */
+
+.museum-related h2 {
+    margin-bottom: 24px;
+
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.museum-related-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.museum-related-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    width: 100%;
+    height: 68px;
+    padding: 0 20px;
+
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #fff;
+
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-typo-pri);
+
+    transition: border-color 0.3s, color 0.3s;
+}
+
+.museum-related-link img {
+    display: block;
+    width: 12px;
+    height: 16px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.museum-related-link:hover {
+    font-weight: 600;
+}
+
+.museum-related-link:not(.is-disabled):hover {
+    border-color: var(--color-pri);
+    color: var(--color-pri);
+}
+
+.museum-related-link.is-disabled {
+    cursor: default;
+}
+
+.museum-related-link:focus-visible {
+    outline: 2px solid var(--color-pri);
+    outline-offset: 3px;
+}
+
+/* =========================
+   반응형 - 태블릿
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1279px) {
+
+    .museum-overview-inner {
+        width: calc(100% - 80px);
+        padding: 24px 0 80px;
+    }
+
+    /* 상단 배너 */
+
+    .museum-hero-text {
+        width: calc(100% - 80px);
+        max-width: 800px;
+    }
+
+    .museum-hero-text h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .museum-hero-text p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .museum-hero .breadcrumb {
+        width: calc(100% - 80px);
+    }
+
+    /* 박물관 소개 */
+
+    .museum-about {
+        margin-bottom: 48px;
+    }
+
+    .museum-about-heading {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+
+    .museum-about-heading h2 {
+        font-size: 28px;
+    }
+
+    .museum-about-description {
+        font-size: 16px;
+    }
+
+    /* 주요 역할 */
+
+    .museum-role-list {
+        gap: 16px;
+        margin-top: 36px;
+    }
+
+    .museum-role-card {
+        min-height: 180px;
+        padding: 20px 16px;
+    }
+
+    .museum-role-card h3 {
+        padding-bottom: 12px;
+        font-size: 22px;
+    }
+
+    .museum-role-card p {
+        margin-top: 12px;
+        font-size: 16px;
+    }
+
+    /* 관련 메뉴 */
+
+    .museum-related h2 {
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+
+    .museum-related-link {
+        height: 52px;
+        padding: 0 16px;
+        font-size: 16px;
+    }
+}
+
+/* =========================
+   반응형 - 모바일
+========================= */
+
+@media screen and (max-width: 767px) {
+
+    .museum-overview-inner {
+        width: calc(100% - 40px);
+        padding: 20px 0 60px;
+    }
+
+    /* 상단 배너 */
+
+    .museum-hero {
+        min-height: 360px;
+    }
+
+    .museum-hero-text {
+        width: calc(100% - 40px);
+    }
+
+    .museum-hero-text h1 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .museum-hero-text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .museum-hero .breadcrumb {
+        width: calc(100% - 40px);
+    }
+
+    /* 박물관 소개 */
+
+    .museum-about {
+        margin-bottom: 40px;
+    }
+
+    .museum-about-heading {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+    }
+
+    .museum-about-heading h2 {
+        font-size: 22px;
+    }
+
+    .museum-about-description {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .museum-about-description p+p {
+        margin-top: 8px;
+    }
+
+    /* 주요 역할 */
+
+    .museum-role-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .museum-role-card {
+        min-height: auto;
+        padding: 20px 16px;
+    }
+
+    .museum-role-card h3 {
+        padding-bottom: 10px;
+        font-size: 18px;
+    }
+
+    .museum-role-card p {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    /* 관련 메뉴 */
+
+    .museum-related h2 {
+        margin-bottom: 16px;
+        font-size: 22px;
+    }
+
+    .museum-related-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .museum-related-link {
+        height: 44px;
+        padding: 0 16px;
+        font-size: 14px;
+    }
+
+    .museum-related-link img {
+        width: 10px;
+        height: 12px;
+    }
+}

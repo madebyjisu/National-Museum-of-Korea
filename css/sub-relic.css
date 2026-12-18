@@ -72,7 +72,7 @@
 
 .relic-wrap .btn-wrap {
     flex-shrink: 0;
-    background-color: #222;
+    background-color: var(--color-pri);
     height: 100%;
     aspect-ratio: 1/1;
     color: #fff;
@@ -109,7 +109,7 @@
 }
 
 .filter-list-wrap .clear-btn {
-    background-color: #000;
+    background-color: var(--color-pri);
     color: #fff;
     font-size: 14px;
     border-radius: 1.25em;
@@ -144,8 +144,12 @@
     font-size: 0.95em;
     color: var(--color-typo-pri, #111);
 }
-.relic-list-wrap {position: relative;}
-.relic-list-wrap .result-count{
+
+.relic-list-wrap {
+    position: relative;
+}
+
+.relic-list-wrap .result-count {
     margin-bottom: 30px;
 }
 
@@ -206,45 +210,45 @@
     align-items: center;
     width: inherit;
     padding: .9em 0.938em;
-    background-color: #222;
+    background-color: var(--color-pri);
     color: #fff;
     font-size: 1rem;
     /* font-weight: 400; */
     position: relative;
-    border-bottom: 1px solid #636161;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 /* + 아이콘 */
 .relic-wrap .filter-button .icon {
-  position: relative; 
-  display: block; 
-  width: 13px;
-  height: 13px;
-  /* border: 1px solid #fff; */
+    position: relative;
+    display: block;
+    width: 13px;
+    height: 13px;
+    /* border: 1px solid #fff; */
 }
 
 .relic-wrap .filter-button .icon::before,
 .relic-wrap .filter-button .icon::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  transition: .3s ease-in-out;
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: .3s ease-in-out;
 }
 
 .relic-wrap .filter-button .icon::before {
-  width: 100%;
-  border-bottom: 1px solid #fff;
+    width: 100%;
+    border-bottom: 1px solid #fff;
 }
 
 .relic-wrap .filter-button .icon::after {
-  height: 100%;
-  border-right: 1px solid #fff;
+    height: 100%;
+    border-right: 1px solid #fff;
 }
 
 .relic-wrap .filter-button.active .icon::after {
-  transform: translate(-50%, -50%) rotate(-90deg);
+    transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 
@@ -270,7 +274,7 @@
 }
 
 .relic-wrap .filter-list.active {
-  border-bottom: 1px solid #c2c0c0;
+    border-bottom: 1px solid #c2c0c0;
 }
 
 .relic-wrap .filter-list ul {
@@ -290,13 +294,13 @@
 }
 
 .relic-wrap .filter-list li:not(:last-of-type)::after {
-  content: '';
-  position: absolute;
-  width: 95%;
-  border-bottom: 1px solid #dfdfdf;
-  bottom: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
+    content: '';
+    position: absolute;
+    width: 95%;
+    border-bottom: 1px solid #dfdfdf;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 
@@ -322,9 +326,12 @@
     border: 1px solid #8a8989;
     border-radius: 3px;
 }
+
 .relic-wrap .filter-list li .active .checkbox {
-  background-color: #222;
+    background-color: var(--color-pri);
+    border-color: var(--color-pri);
 }
+
 .relic-wrap .filter-list li .checkbox::after {
     content: '';
     position: absolute;
@@ -334,8 +341,9 @@
     transform: scale(0);
     transition: .3s ease-in-out;
 }
+
 .relic-wrap .filter-list li .active .checkbox::after {
-  transform: scale(1);
+    transform: scale(1);
 }
 
 /* ===================================
@@ -351,7 +359,7 @@
 }
 
 .relic-wrap .filter-list ul::-webkit-scrollbar-thumb {
-    background: #222;
+    background: var(--color-pri);
 }
 
 /* 유물 리스트 */
