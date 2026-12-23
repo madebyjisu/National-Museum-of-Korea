@@ -97,7 +97,8 @@ function initHeader() {
     const mainListBtn = item.querySelector('.gnb-main-list > a');
 
     mainListBtn.addEventListener('click', (e) => {
-      // 1. 기본 링크 이동 동작 방지 (a 태그일 경우)
+      if (pcMedia.matches) return;
+
       e.preventDefault();
 
       // 2. 현재 클릭한 요소가 이미 열려있는지 확인
